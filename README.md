@@ -450,3 +450,316 @@ Remember these important points:
 - Generators = Useful for memory-efficient processing.
 
 **Next Topic:** Python Iterators (`iter()` and `next()`).
+
+Excellent! Let's move to the next Python topic. 🚀
+
+# **Python Context Managers**
+
+## **1. What is a Context Manager?**
+
+A **Context Manager** helps us manage resources automatically.
+
+For example:
+
+- Opening and closing files.
+- Managing database connections.
+- Managing resources safely.
+
+**Tamil:** Context Manager என்பது ஒரு resource-ஐ open செய்து, வேலை முடிந்ததும் automatically close செய்ய உதவும்.
+
+## **2. Why do we need it?**
+
+Without a context manager:
+
+```
+file = open("data.txt", "w")file.write("Hello Python")file.close()
+```
+
+We must remember to close the file manually.
+
+If we forget, the file may remain open.
+
+## **3. Using&#x20;**`with`**&#x20;statement**
+
+Python provides the `with` statement to manage resources.
+
+```
+with open("data.txt", "w") as file:    file.write("Hello Python")
+```
+
+**Explanation:**
+
+1. `with` – starts the context manager.
+2. `open()` – opens the file.
+3. `as file` – stores the opened file in the variable `file`.
+4. `write()` – writes data into the file.
+5. When the block finishes, Python automatically closes the file.
+
+**Tamil:** `with` block முடிந்ததும் file automatically close ஆகிவிடும்.
+
+## **4. Check whether the file is closed**
+
+```
+with open("data.txt", "w") as file:    file.write("Hello Python")print(file.closed)
+```
+
+**Output:**
+
+```
+True
+```
+
+`True` means the file is closed.
+
+## **5. Custom Context Manager**
+
+We can also create our own context manager using a class.
+
+Two important methods:
+
+- `__enter__()` – runs when entering the `with` block.
+- `__exit__()` – runs when leaving the `with` block.
+
+```
+class MyContext:    def __enter__(self):        print("Entering context")        return self    def __exit__(self, exc_type, exc_value, traceback):        print("Exiting context")with MyContext():    print("Inside context")
+```
+
+**Output:**
+
+```
+Entering context
+Inside context
+Exiting context
+```
+
+### **Remember**
+
+| Method        | Purpose                         |
+| ------------- | ------------------------------- |
+| `__enter__()` | Starts the context              |
+| `__exit__()`  | Cleans up when the context ends |
+| `with`        | Uses the context manager        |
+
+## **6. Practical task**
+
+Create a file named `student.txt`.
+
+1. Open it using `with`.
+2. Write your name.
+3. Write your course.
+4. Close automatically.
+5. Print whether the file is closed.
+
+## **7. Interview question**
+
+**Q: Why do we use the&#x20;**`with`**&#x20;statement in Python?**
+
+Answer: We use the `with` statement to manage resources automatically. It ensures that resources like files are properly closed after use, even if an error occurs inside the block.
+
+**Next topic:** Python Multithreading and Multiprocessing.
+
+Great! 🚀 Let's learn another important Python topic.
+
+# **Python Multithreading**
+
+## **1. What is Multithreading?**
+
+**Multithreading** means running multiple threads within a single program.
+
+A thread is a small unit of execution.
+
+**Tamil:** ஒரே program-ல் பல வேலைகளை ஒரே நேரத்தில் முன்னேற்ற உதவுவது Multithreading.
+
+### **Real-life example**
+
+Imagine a program doing three tasks:
+
+1. Downloading a file.
+2. Reading data.
+3. Displaying a message.
+
+Instead of waiting for each task to finish before starting another, threads can help overlap these tasks.
+
+## **2. Creating a Thread**
+
+Python provides the `threading` module.
+
+```
+import threadingdef task():    print("Task is running")thread = threading.Thread(target=task)thread.start()
+```
+
+**Explanation:**
+
+- `import threading` – imports the threading module.
+- `def task()` – creates a function.
+- `threading.Thread()` – creates a thread.
+- `target=task` – tells the thread which function to run.
+- `thread.start()` – starts the thread.
+
+## **3. Running Multiple Threads**
+
+```
+import threadingdef task1():    print("Task 1 is running")def task2():    print("Task 2 is running")t1 = threading.Thread(target=task1)t2 = threading.Thread(target=task2)t1.start()t2.start()t1.join()t2.join()print("All tasks completed")
+```
+
+**Possible output:**
+
+```
+Task 1 is running
+Task 2 is running
+All tasks completed
+```
+
+The first two messages may appear in a different order.
+
+### **What is&#x20;**`join()`**?**
+
+`join()` makes the main program wait until that thread finishes.
+
+**Tamil:** Thread வேலை முடியும் வரை main program காத்திருக்கும்.
+
+## **4. Thread vs Main Program**
+
+- Main thread: The program's main execution flow.
+- Child thread: An additional thread created by your program.
+- `start()`: Starts a thread.
+- `join()`: Waits for a thread to finish.
+
+## **5. Important Note**
+
+Python threading is particularly useful for tasks that spend time waiting, such as:
+
+- Network requests.
+- File operations.
+- Waiting for input/output.
+
+For CPU-heavy calculations, Python's Global Interpreter Lock (GIL) can limit the benefit of threads in standard CPython.
+
+## **6. Small Practice**
+
+Create two functions:
+
+- `download_file()` → print `"Downloading file"`
+- `send_message()` → print `"Sending message"`
+
+Run both functions using separate threads.
+
+## **7. Quick Quiz**
+
+**Which method starts a new thread?**
+
+`start()`
+
+`join()`
+
+`close()`
+
+`run()`
+
+Check answer
+
+**Correct! 🎉&#x20;**`start()`**&#x20;starts a new thread.**
+
+**Next topic:** Python Multiprocessing — running processes independently.
+
+Excellent! Your next topic is **Python Multiprocessing**. 🚀
+
+# **1. What is Multiprocessing?**
+
+**Multiprocessing** means running multiple processes independently.
+
+A process is an executing program with its own memory space.
+
+**Tamil:** ஒரே நேரத்தில் பல independent processes மூலம் வேலைகளைச் செய்வது Multiprocessing.
+
+### **Real-life example**
+
+Imagine you have three independent tasks:
+
+- Process 1: Calculate numbers.
+- Process 2: Read a file.
+- Process 3: Process data.
+
+Multiprocessing allows these tasks to run in separate processes.
+
+# **2. Import multiprocessing**
+
+Python provides a built-in `multiprocessing` module.
+
+```
+import multiprocessing
+```
+
+# **3. Create a Process**
+
+```
+import multiprocessingdef task():    print("Task is running")process = multiprocessing.Process(target=task)process.start()process.join()print("Main process completed")
+```
+
+**Explanation:**
+
+1. `import multiprocessing` – imports the module.
+2. `def task()` – creates a function.
+3. `Process()` – creates a separate process.
+4. `target=task` – specifies the function to execute.
+5. `start()` – starts the process.
+6. `join()` – waits until the process finishes.
+
+# **4. Run Multiple Processes**
+
+```
+import multiprocessingdef task1():    print("Process 1 is running")def task2():    print("Process 2 is running")if __name__ == "__main__":    p1 = multiprocessing.Process(target=task1)    p2 = multiprocessing.Process(target=task2)    p1.start()    p2.start()    p1.join()    p2.join()    print("All processes completed")
+```
+
+**Possible output:**
+
+```
+Process 1 is running
+Process 2 is running
+All processes completed
+```
+
+The first two messages can appear in either order.
+
+**Why use&#x20;**`if __name__ == "__main__"`**?**
+
+It prevents child processes from repeatedly starting the same process-creation code, especially on Windows.
+
+# **5. Multithreading vs Multiprocessing**
+
+| Multithreading       | Multiprocessing            |
+| -------------------- | -------------------------- |
+| Multiple threads     | Multiple processes         |
+| Share process memory | Separate process memory    |
+| Lightweight          | More resource usage        |
+| Good for I/O tasks   | Useful for CPU-heavy tasks |
+
+# **6. When should we use them?**
+
+- **Multithreading:** Downloading files, network requests, waiting for API responses.
+- **Multiprocessing:** Image processing, large calculations, CPU-intensive work.
+
+# **7. Practice Task**
+
+Create two functions:
+
+```
+def add_numbers():    print(10 + 20)def multiply_numbers():    print(10 * 20)
+```
+
+Your task:
+
+1. Import `multiprocessing`.
+2. Create two processes.
+3. Start both processes.
+4. Use `join()` to wait for completion.
+
+Remember to use the `if __name__ == "__main__":` guard.
+
+# **8. Interview Question**
+
+**Q: What is the main difference between Multithreading and Multiprocessing?**
+
+Answer: Multithreading runs multiple threads within one process, sharing its memory. Multiprocessing runs separate processes, each with its own memory space.
+
+**Next topic:** Python `map()`, `filter()` and `reduce()` — useful functional programming concepts.
