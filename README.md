@@ -763,3 +763,131 @@ Remember to use the `if __name__ == "__main__":` guard.
 Answer: Multithreading runs multiple threads within one process, sharing its memory. Multiprocessing runs separate processes, each with its own memory space.
 
 **Next topic:** Python `map()`, `filter()` and `reduce()` — useful functional programming concepts.
+
+
+
+Great! 🚀 Today let's learn three useful Python functions:
+
+# **Python&#x20;**`map()`**,&#x20;**`filter()`**&#x20;and&#x20;**`reduce()`
+
+These functions help us process collections such as lists and tuples.
+
+## **1.&#x20;**`map()`**&#x20;function**
+
+**Meaning:** Applies a function to every item in a collection.
+
+**Tamil:** List-ல் உள்ள ஒவ்வொரு value-க்கும் ஒரு operation செய்ய உதவும்.
+
+Example: Multiply every number by 2.
+
+```
+numbers = [1, 2, 3, 4, 5]def double(n):    return n * 2result = map(double, numbers)print(list(result))
+```
+
+**Output:**
+
+```
+[2, 4, 6, 8, 10]
+```
+
+Explanation:
+
+- `double()` – multiplies a number by 2.
+- `map()` – applies `double()` to every number.
+- `list()` – converts the map result into a list.
+
+## **2.&#x20;**`filter()`**&#x20;function**
+
+**Meaning:** Selects items that satisfy a condition.
+
+**Tamil:** ஒரு condition-க்கு பொருந்தும் values மட்டும் எடுக்க உதவும்.
+
+Example: Get even numbers.
+
+```
+numbers = [1, 2, 3, 4, 5, 6]def is_even(n):    return n % 2 == 0result = filter(is_even, numbers)print(list(result))
+```
+
+**Output:**
+
+```
+[2, 4, 6]
+```
+
+Explanation:
+
+- `n % 2 == 0` checks whether a number is even.
+- `filter()` keeps only values for which the function returns `True`.
+
+## **3.&#x20;**`reduce()`**&#x20;function**
+
+**Meaning:** Combines all values into one final result.
+
+**Tamil:** பல values-ஐ ஒன்றாக combine செய்து ஒரு final result கொடுக்கும்.
+
+`reduce()` is available in the `functools` module.
+
+Example: Find the sum of all numbers.
+
+```
+from functools import reducenumbers = [1, 2, 3, 4, 5]def add(a, b):    return a + bresult = reduce(add, numbers)print(result)
+```
+
+**Output:**
+
+```
+15
+```
+
+How does it work?
+
+```
+1 + 2 = 3
+3 + 3 = 6
+6 + 4 = 10
+10 + 5 = 15
+```
+
+## **4. Difference between them**
+
+| Function   | Purpose          | Example        |
+| ---------- | ---------------- | -------------- |
+| `map()`    | Transform values | Double numbers |
+| `filter()` | Select values    | Even numbers   |
+| `reduce()` | Combine values   | Sum of numbers |
+
+## **5. Real-world example**
+
+Imagine a student marks list:
+
+```
+marks = [45, 80, 35, 90, 60]
+```
+
+- `map()` – add 5 marks to every value.
+- `filter()` – select marks greater than or equal to 50.
+- `reduce()` – calculate the total marks.
+
+## **6. Practice Tasks**
+
+Try these yourself:
+
+1. Use `map()` to square numbers `[1, 2, 3, 4, 5]`.
+2. Use `filter()` to find odd numbers `[1, 2, 3, 4, 5, 6]`.
+3. Use `reduce()` to multiply all numbers `[1, 2, 3, 4]`.
+
+## **7. Quick Quiz**
+
+**Which function selects values based on a condition?**
+
+`map()`
+
+`filter()`
+
+`reduce()`
+
+Check answer
+
+**Correct! 🎉&#x20;**`filter()`**&#x20;selects matching values.**
+
+**Next topic:** Python Lambda Functions — writing small anonymous functions.
